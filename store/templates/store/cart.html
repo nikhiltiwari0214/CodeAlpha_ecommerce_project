@@ -1,0 +1,26 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h2 style="margin-bottom:1rem;">Your Cart</h2>
+{% if items %}
+<div class="card" style="padding:1.5rem;">
+    {% for item in items %}
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #eee;">
+        <div>
+            <strong>{{ item.product.name }}</strong>
+            <p style="color:#666; font-size:13px;">₹{{ item.price }} x {{ item.quantity }}</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <strong>₹{{ item.price|floatformat:2 }}</strong>
+            <a href="/remove-from-cart/{{ item.pk }}/" class="btn btn-danger">Remove</a>
+        </div>
+    </div>
+    {% endfor %}
+    <div style="margin-top:1rem; text-align:right;">
+        <h3>Total: ₹{{ total|floatformat:2 }}</h3>
+        <a href="/checkout/" class="btn btn-success" style="margin-top:10px;">Proceed to Checkout</a>
+    </div>
+</div>
+{% else %}
+<p>Your cart is empty. <a href="/">Shop now</a></p>
+{% endif %}
+{% endblock %}

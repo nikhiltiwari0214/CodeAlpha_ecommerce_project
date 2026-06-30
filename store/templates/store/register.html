@@ -1,0 +1,12 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="card" style="max-width:400px; margin:auto; padding:2rem;">
+    <h2 style="margin-bottom:1rem;">Register</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary" style="margin-top:1rem; width:100%;">Register</button>
+    </form>
+    <p style="margin-top:1rem; text-align:center;">Already have an account? <a href="/login/">Login</a></p>
+</div>
+{% endblock %}

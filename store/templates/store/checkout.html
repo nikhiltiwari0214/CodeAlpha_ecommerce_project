@@ -1,0 +1,20 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h2 style="margin-bottom:1rem;">Checkout</h2>
+<div class="card" style="max-width:600px; padding:2rem;">
+    <h3>Order Summary</h3>
+    {% for item in items %}
+    <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #eee;">
+        <span>{{ item.product.name }} x {{ item.quantity }}</span>
+        <span>₹{{ item.price }}</span>
+    </div>
+    {% endfor %}
+    <h3 style="margin-top:1rem;">Total: ₹{{ total|floatformat:2 }}</h3>
+    <form method="POST" style="margin-top:1.5rem;">
+        {% csrf_token %}
+        <p style="color:#666; margin-bottom:1rem;">Click below to confirm your order.</p>
+        <button type="submit" class="btn btn-success">Place Order</button>
+        <a href="/cart/" class="btn" style="background:#ecf0f1; margin-left:10px;">Back to Cart</a>
+    </form>
+</div>
+{% endblock %}
